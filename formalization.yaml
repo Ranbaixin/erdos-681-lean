@@ -1,0 +1,129 @@
+version: v0.4
+project:
+  name: An elementary parity obstruction for bounded divisor weights
+  description: Suppose a divisor sum with coefficients of absolute value at most one is nonpositive on
+    all sufficiently large primes and all sufficiently large integers having a prime divisor at most z.
+    For each fixed positive kappa below three, if the level is at most z to the power three minus kappa,
+    the signed main term is bounded above by a constant times any prescribed negative power of log z.
+    An elementary argument also gives an explicit necessary level near z cubed when the main term is at
+    least a fixed reciprocal power of log z.
+  authors:
+  - Ranbaixin
+  responsible_maintainers:
+  - Ranbaixin
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11N35
+  - 11N37
+sources:
+- title: Exceptional sets for rough composite shifts
+  authors:
+  - Ranbaixin
+  type: preprint
+  relationship: formalizes
+  id: https://github.com/Ranbaixin/exceptional-rough-composite-shifts/blob/376360603576826d1aef9864fd37591d1969e213/PAPER.md
+  location: Appendix. A parity obstruction for bounded divisor weights
+  note: The one-sided upper bound is proved here by an alternative elementary argument. The preprint credits
+    OpenAI Codex with the argument and manuscript and Ranbaixin with maintenance. The two exceptional-set
+    bounds in the body of the preprint are outside this formalization.
+- title: Erdős problem 681
+  type: web discussion
+  relationship: background
+  id: https://www.erdosproblems.com/681
+  note: Motivates the use of weights to detect rough composite numbers. The finiteness problem is outside
+    the scope of these proofs.
+status:
+  scope: The one-sided obstruction from the appendix, an explicit bound uniform in the iteration count,
+    a near-cubic necessary level, the finite sieve inequality and the underlying Liouville estimate.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: RoughParity.smoothed_liouville
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: RoughParity.finite_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: RoughParity.explicit_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: RoughParity.necessary_level
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+  - declaration: RoughParity.parity_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+    comparator_config: comparator.json
+automation:
+  methods:
+  - method: agent
+    models:
+    - OpenAI GPT-6.3 Astra
+    framework: OpenAI Codex
+    tool_setup: OpenAI Codex developed the elementary proof, implemented and checked the Lean proofs with
+      Mathlib, and prepared the exposition and comparison statements.
+  notes: Ranbaixin directs the project and maintains the work.
+fidelity:
+  divergences: The source uses a quantitative prime number theorem for Möbius sums. This proof uses finite
+    iterated divisor sums and a truncation estimate from the square indicator. The final theorem allows
+    a real cutoff and takes its floor for the divisor range. The other four targets are quantitative refinements
+    and intermediate results of the elementary proof. No construction of positive weights or estimate
+    for exceptional shifts is claimed.
+review:
+  status: agent-reviewed
+  notes: Local compilation and axiom queries were performed for the five declarations. The independent
+    challenge contains five intentional placeholders. The solution module has no admitted lemmas.
+alignment:
+  namespace: RoughParity
+  statements:
+  - source: README.md, section 1, iterated Liouville sums
+    lean: RoughParity.smoothed_liouville
+    module: Solution
+    status: proved
+  - source: README.md, section 2, finite upper bound
+    lean: RoughParity.finite_obstruction
+    module: Solution
+    status: proved
+  - source: README.md, section 3, explicit estimate
+    lean: RoughParity.explicit_obstruction
+    module: Solution
+    status: proved
+  - source: README.md, section 3, necessary level
+    lean: RoughParity.necessary_level
+    module: Solution
+    status: proved
+  - source: Appendix of Exceptional sets for rough composite shifts, one-sided upper bound
+    lean: RoughParity.parity_obstruction
+    module: Solution
+    status: proved

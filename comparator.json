@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RoughParity.smoothed_liouville",
+    "RoughParity.finite_obstruction",
+    "RoughParity.explicit_obstruction",
+    "RoughParity.necessary_level",
+    "RoughParity.parity_obstruction"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
