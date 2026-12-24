@@ -80,3 +80,21 @@ lake build Challenge
 [Solution.lean](Solution.lean) is self-contained over Mathlib. [Challenge.lean](Challenge.lean) independently declares the common definitions and contains exactly five deliberate theorem placeholders for comparison. The proof module imports no challenge. The declared comparison targets and permitted axioms appear in [comparator.json](comparator.json).
 
 Run `lake comparator --config=comparator.json --paranoid` to check the independent challenge against the solution.
+
+## Reproducing the registered version
+
+[Palomar PALOMAR-2026-12-20-000101, v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-20-000101&version=1) records the declarations in the
+[comparison configuration](https://github.com/Ranbaixin/erdos-681-lean/blob/628b1b3c25e27a22e2972f3b0a0e3c2bcca9173d/comparator.json).
+Use [this source tree](https://github.com/Ranbaixin/erdos-681-lean/tree/628b1b3c25e27a22e2972f3b0a0e3c2bcca9173d) with its pinned toolchain and dependencies.
+The [mechanical report](https://data.palomar-registry.org/evidence/PALOMAR-2026-12-20-000101-v1/f2e3380b7ed1b0c3d1050617d192a47cb0e0a8b90393bbe90d11a78e17c677aa/mechanical-report.json) applies to this commit.
+
+```sh
+git clone https://github.com/Ranbaixin/erdos-681-lean.git
+cd erdos-681-lean
+git checkout --detach 628b1b3c25e27a22e2972f3b0a0e3c2bcca9173d
+lake build Challenge Solution
+```
+
+The build checks the local modules. See the report for the separate statement
+comparison and kernel checks. [Citation metadata](CITATION.cff) refers to the
+formalization at the pinned commit.
